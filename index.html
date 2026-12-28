@@ -3011,13 +3011,9 @@ body.air31-open{overflow:hidden}
           <option value="Accessoires" data-i18n="opt_acc">Accessoires</option>
           <option value="Sneakers & mode" data-i18n="opt_snk">Sneakers & mode</option>
         </select>
-        <select name="dest" aria-label="Contact">
-          <option value="ch" data-i18n="opt_dest_ch">Coordination Genève — import usine / fret</option>
-          <option value="bf" data-i18n="opt_dest_bf">Agence Ouaga — boutique / distribution</option>
-        </select>
         <textarea name="message" required data-i18n-ph="ph_msg" placeholder="Volumes, produits, délai souhaité…"></textarea>
         <button class="btn btn--quote" type="submit" data-i18n="form_btn">Obtenir mon devis</button>
-        <small data-i18n="form_note">Le message s’ouvre dans WhatsApp, prêt à être envoyé.</small>
+        <small data-i18n="form_note">Votre demande est transmise directement à la Direction (Genève) sur WhatsApp pour un devis personnalisé.</small>
       </form>
       <figure class="quote-visual">
         <img src="images/jet-deau-geneve.jpg" alt="Jet d’Eau de Genève" width="2496" height="1664">
@@ -3485,7 +3481,7 @@ body.air31-open{overflow:hidden}
       co_addr:'📍 Quartier Toudoubweogo (proximité CSPS De Polesgo / Paroisse Saint Jean), Ouagadougou',
       co_maps:'Ouvrir l\'itinéraire Google Maps',
       form_t:'Demande de devis rapide', form_lead:'Pour recevoir un tarif précis rapidement, merci de remplir ces quelques champs.', form_btn:'Obtenir mon devis', form_cap:'Coordination Genève — Suisse',
-      form_note:'Le message s’ouvre dans WhatsApp, vers la Direction Genève ou l’Agence Ouaga selon votre choix.',
+      form_note:'Votre demande est transmise directement à la Direction (Genève) sur WhatsApp pour un devis personnalisé.',
       ph_name:'Votre nom', ph_msg:'Volumes, produits, délai souhaité…',
       opt_tel:'Téléphonie & Protection', opt_tech:'Tech & électronique', opt_acc:'Accessoires', opt_snk:'Sneakers & mode',
       opt_dest_ch:'Coordination Genève — import usine / fret', opt_dest_bf:'Agence Ouaga — boutique / distribution',
@@ -3818,7 +3814,7 @@ body.air31-open{overflow:hidden}
       co_addr:'📍 Toudoubweogo district (near CSPS De Polesgo / Saint Jean Parish), Ouagadougou',
       co_maps:'Open Google Maps directions',
       form_t:'Quick quote request', form_lead:'To receive an accurate quote quickly, please fill in these few fields.', form_btn:'Get my quote', form_cap:'Geneva coordination — Switzerland',
-      form_note:'The message opens in WhatsApp, to Geneva HQ or the Ouaga agency depending on your choice.',
+      form_note:'Your request is sent directly to the Geneva office on WhatsApp for a personalized quote.',
       ph_name:'Your name', ph_msg:'Volumes, products, preferred timing…',
       opt_tel:'Telephony & Protection', opt_tech:'Tech & electronics', opt_acc:'Accessories', opt_snk:'Sneakers & fashion',
       opt_dest_ch:'Geneva coordination — factory import / freight', opt_dest_bf:'Ouaga agency — shop / distribution',
@@ -3974,15 +3970,9 @@ body.air31-open{overflow:hidden}
   document.getElementById('quoteForm').addEventListener('submit', (e) => {
     e.preventDefault();
     const fd = new FormData(e.target);
-    const dest = fd.get('dest');
     const detail = (fd.get('name') || '') + ' — ' + (fd.get('cat') || '') + '. ' + (fd.get('message') || '');
-    if(dest === 'bf'){
-      const text = 'Bonjour Agence Derra Global Trading Ouaga, je vous contacte depuis le site web pour des informations sur vos produits et le fret. ' + detail;
-      window.DerraWA.open('bf', text);
-    } else {
-      const text = 'Bonjour Derra Global Trading, Coordination & Logistique Internationale (Genève) — devis import usine, conteneurs et fret maritime/aérien groupé. ' + detail;
-      window.DerraWA.open('41765761672', text);
-    }
+    const text = 'Bonjour Derra Global Trading, Coordination & Logistique Internationale (Genève) — devis import usine, conteneurs et fret maritime/aérien groupé. ' + detail;
+    window.DerraWA.open('41765761672', text);
   });
 
   applyI18n();
