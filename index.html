@@ -545,14 +545,25 @@ a.shop-card:hover,a.shop-card:focus-visible,
   width:100%;height:260px;object-fit:contain;
   background:#ffffff;border-radius:8px;padding:10px;
 }
+.cat__zoom{
+  display:block;width:100%;margin:0;padding:0;border:0;background:transparent;
+  cursor:zoom-in;color:inherit;font:inherit;text-align:inherit;
+}
+.cat__zoom:focus-visible{outline:2px solid var(--gold);outline-offset:-3px}
 .cat img.cat__photo{
-  object-fit:cover;
+  width:100%;
+  height:auto;
+  aspect-ratio:1 / 1;
+  object-fit:contain;
   object-position:center;
   padding:0;
   border-radius:0;
-  background:transparent;
+  background:#fff;
+  cursor:zoom-in;
+  display:block;
 }
 .cat__b{padding:18px 18px 22px}
+.cat a.cat__b{display:block;text-decoration:none;color:inherit}
 .cat p{color:var(--muted);font-size:.9rem;margin-top:6px}
 
 .pole{
@@ -2845,13 +2856,15 @@ body.air31-open{overflow:hidden}
           <p data-i18n="c2_d">Montres, sacs, lunettes et petits lots lifestyle pour revente.</p>
         </div>
       </a>
-      <a class="cat" href="https://wa.me/41765761672?text=Bonjour%20Derra%20Global%20Trading%2C%20catalogue%20sneakers%20mode." target="_blank" rel="noopener noreferrer">
-        <img class="cat__photo" src="images/sneakers-mode.jpg" alt="Sneakers et mode" width="1152" height="864">
-        <div class="cat__b">
-          <h3 data-i18n="c3_t">Sneakers & mode</h3>
-          <p data-i18n="c3_d">Paires, streetwear et assortiments textiles en volumes.</p>
-        </div>
-      </a>
+      <article class="cat">
+        <button type="button" class="cat__zoom" aria-label="Agrandir l'illustration Lots de chaussures">
+          <img class="cat__photo" src="images/lots-chaussures.jpg" alt="Lots de chaussures homme, femme et enfant" width="1024" height="1024">
+        </button>
+        <a class="cat__b" href="https://wa.me/41765761672?text=Bonjour%20Derra%20Global%20Trading%2C%20catalogue%20lots%20chaussures%20baskets." target="_blank" rel="noopener noreferrer">
+          <h3 data-i18n="c3_t">Lots Chaussures &amp; Baskets (Homme, Femme, Enfant)</h3>
+          <p data-i18n="c3_d">Paires, sneakers, chaussures de ville et assortiments en lots (gros &amp; demi-gros) pour homme, femme et enfant. Sur devis selon pointures et quantités.</p>
+        </a>
+      </article>
     </div>
   </div>
 </section>
@@ -3530,7 +3543,7 @@ body.air31-open{overflow:hidden}
       compat:'Modèles compatibles :',
       c1_t:'Tech & électronique', c1_d:'Téléphonie, audio, wearables et accessoires connectés en lots usine.',
       c2_t:'Accessoires', c2_d:'Montres, sacs, lunettes et petits lots lifestyle pour revente.',
-      c3_t:'Sneakers & mode', c3_d:'Paires, streetwear et assortiments textiles en volumes.',
+      c3_t:'Lots Chaussures &amp; Baskets (Homme, Femme, Enfant)', c3_d:'Paires, sneakers, chaussures de ville et assortiments en lots (gros &amp; demi-gros) pour homme, femme et enfant. Sur devis selon pointures et quantités.',
       log_eye:'Garanties & Logistique', log_title:'Une chaîne maîtrisée, de l’usine au retrait',
       log_sub:'Fret aérien express & maritime sécurisé (Chine ➔ Burkina Faso), dédouanement géré de bout en bout, retrait direct à Ouagadougou.',
       l1_t:'Fret aérien express & maritime sécurisé (Chine ➔ Burkina Faso)',
@@ -3868,7 +3881,7 @@ body.air31-open{overflow:hidden}
       compat:'Compatible models:',
       c1_t:'Tech & electronics', c1_d:'Phones, audio, wearables and connected accessories in factory lots.',
       c2_t:'Accessories', c2_d:'Watches, bags, eyewear and lifestyle lots for resale.',
-      c3_t:'Sneakers & fashion', c3_d:'Pairs, streetwear and textile assortments in volume.',
+      c3_t:'Shoe &amp; Sneaker Lots (Men, Women, Children)', c3_d:'Pairs, sneakers, city shoes and lot assortments (wholesale &amp; semi-wholesale) for men, women and children. Quote based on sizes and quantities.',
       log_eye:'Guarantees & Logistics', log_title:'A controlled chain, from factory to pickup',
       log_sub:'Secure express air & sea freight (China ➔ Burkina Faso), end-to-end customs clearance, direct pickup in Ouagadougou.',
       l1_t:'Secure express air & sea freight (China ➔ Burkina Faso)',
@@ -5600,6 +5613,16 @@ body.air31-open{overflow:hidden}
       e.preventDefault();
       e.stopPropagation();
       openLb(onglerieImg.getAttribute('src'), onglerieImg.alt, [onglerieImg.getAttribute('src')]);
+    });
+  }
+
+  const lotsZoom = document.querySelector('#catalogues .cat__zoom');
+  if(lotsZoom){
+    const lotsImg = lotsZoom.querySelector('.cat__photo');
+    lotsZoom.addEventListener('click', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      openLb(lotsImg.getAttribute('src'), lotsImg.alt, [lotsImg.getAttribute('src')]);
     });
   }
 
