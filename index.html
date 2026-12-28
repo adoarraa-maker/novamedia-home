@@ -508,8 +508,9 @@ a.shop-card:hover,a.shop-card:focus-visible,
 .shop-gallery__stage{position:relative;width:100%;height:200px;background:#fff}
 .shop-gallery__stage img{
   width:100%;height:200px;object-fit:contain;object-position:center;
-  background:#fff;padding:10px;display:block;
+  background:#fff;padding:10px;display:block;cursor:zoom-in;
 }
+#cat-onglerie .shop-card__visual img{cursor:zoom-in}
 .shop-gallery__nav{
   position:absolute;top:50%;transform:translateY(-50%);z-index:2;
   width:32px;height:32px;border-radius:50%;
@@ -657,7 +658,7 @@ a.shop-card:hover,a.shop-card:focus-visible,
 .compat-badge.is-on{display:inline-block}
 body.lb-open{overflow:hidden}
 .lb{
-  position:fixed;inset:0;z-index:140;
+  position:fixed;inset:0;z-index:10050;
   background:rgba(11,23,48,.9);
   display:none;align-items:center;justify-content:center;
   padding:56px 24px 24px;
@@ -669,19 +670,26 @@ body.lb-open{overflow:hidden}
   box-shadow:0 24px 60px rgba(0,0,0,.35);
 }
 .lb__x{
-  position:absolute;top:14px;right:18px;
+  position:absolute;top:14px;right:18px;z-index:2;
   width:44px;height:44px;border-radius:50%;
   color:#fff;font-size:1.55rem;line-height:1;font-weight:400;
   background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.28);
 }
 .lb__nav{
-  position:absolute;top:50%;transform:translateY(-50%);
+  position:absolute;top:50%;transform:translateY(-50%);z-index:2;
   width:48px;height:48px;border-radius:50%;
   color:#fff;font-size:1.85rem;line-height:1;font-weight:400;
   background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.28);
 }
+.lb__nav[hidden]{display:none}
 .lb__prev{left:18px}
 .lb__next{right:18px}
+@media (max-width:700px){
+  .lb{padding:64px 54px 28px}
+  .lb img{max-width:100%;max-height:78vh}
+  .lb__prev{left:8px}
+  .lb__next{right:8px}
+}
 .range__b{padding:16px 16px 18px;display:flex;flex-direction:column;flex:1}
 .range__b h3{margin:8px 0 6px}
 .range__b p{color:var(--muted);font-size:.88rem;flex:1}
@@ -1948,9 +1956,19 @@ body.air31-open{overflow:hidden}
         </div>
       </article>
       <article class="shop-card" id="cat-obd2">
-        <figure class="shop-card__visual">
+        <figure class="shop-card__visual shop-gallery" data-gallery>
           <span class="shop-card__badge shop-card__badge--quote" data-i18n="sc_order">Sur commande / devis</span>
-          <img src="images/scanner-launch-cr3001.jpg" alt="Scanner diagnostic LAUNCH CR3001 avec câble et prise OBD2" width="1024" height="768" style="width:100%;height:200px;object-fit:contain;object-position:center;background:#fff;padding:10px;">
+          <div class="shop-gallery__stage">
+            <img src="images/scanner-launch-cr3001.jpg" alt="Scanner diagnostic LAUNCH CR3001 avec câble et prise OBD2" width="1024" height="768">
+            <button type="button" class="shop-gallery__nav shop-gallery__nav--prev" aria-label="Photo précédente">‹</button>
+            <button type="button" class="shop-gallery__nav shop-gallery__nav--next" aria-label="Photo suivante">›</button>
+          </div>
+          <div class="shop-gallery__thumbs" role="tablist" aria-label="Photos du scanner OBD2">
+            <button type="button" class="is-on" data-src="images/scanner-launch-cr3001.jpg" data-alt="Scanner diagnostic LAUNCH CR3001 avec câble et prise OBD2" aria-label="Scanner LAUNCH CR3001"><img src="images/scanner-launch-cr3001.jpg" alt=""></button>
+            <button type="button" data-src="images/scanner-creader-3001.jpg" data-alt="Scanner CReader 3001 dans son emballage, appareil visible" aria-label="Scanner CReader 3001"><img src="images/scanner-creader-3001.jpg" alt=""></button>
+            <button type="button" data-src="images/scanner-creader-3001-pack.jpg" data-alt="Emballage du scanner OBD2 CReader 3001" aria-label="Emballage CReader 3001"><img src="images/scanner-creader-3001-pack.jpg" alt=""></button>
+            <button type="button" data-src="images/scanner-creader-3001-colis.jpg" data-alt="Scanner CReader 3001 avec enveloppe d’expédition" aria-label="CReader 3001 et colis"><img src="images/scanner-creader-3001-colis.jpg" alt=""></button>
+          </div>
         </figure>
         <div class="shop-card__b">
           <h3 data-i18n="sc7_t">Scanner Diagnostic OBD2</h3>
@@ -5385,6 +5403,9 @@ body.air31-open{overflow:hidden}
     lbIndex = i >= 0 ? i : 0;
     lbAlt = alt || '';
     showLbImg();
+    const multi = lbList.length > 1;
+    document.getElementById('lbPrev').hidden = !multi;
+    document.getElementById('lbNext').hidden = !multi;
     lb.classList.add('is-on');
     document.body.classList.add('lb-open');
   }
@@ -5565,7 +5586,22 @@ body.air31-open{overflow:hidden}
       e.stopPropagation();
       show(i);
     }));
+    main.addEventListener('click', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      const list = thumbs.map(btn => btn.getAttribute('data-src')).filter(Boolean);
+      openLb(main.getAttribute('src'), main.alt, list);
+    });
   });
+
+  const onglerieImg = document.querySelector('#cat-onglerie .shop-card__visual img');
+  if(onglerieImg){
+    onglerieImg.addEventListener('click', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      openLb(onglerieImg.getAttribute('src'), onglerieImg.alt, [onglerieImg.getAttribute('src')]);
+    });
+  }
 
   document.querySelectorAll('.shop-card[data-filter]').forEach(a => {
     a.addEventListener('click', (e) => {
