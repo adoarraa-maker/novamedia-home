@@ -563,7 +563,9 @@ a.shop-card:hover,a.shop-card:focus-visible,
   display:block;
 }
 .cat__b{padding:18px 18px 22px}
+.cat > .cat__b{display:flex;flex-direction:column;align-items:flex-start}
 .cat a.cat__b{display:block;text-decoration:none;color:inherit}
+.cat__cta{margin-top:14px}
 .cat p{color:var(--muted);font-size:.9rem;margin-top:6px}
 
 .pole{
@@ -953,7 +955,7 @@ body.lb-open{overflow:hidden}
 .form input,.form textarea,.form select{
   width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:#fff;
 }
-.form textarea{min-height:120px;resize:vertical}
+.form textarea{min-height:156px;resize:vertical}
 .form small{color:var(--muted)}
 .form__lead{margin:0;color:var(--muted);font-size:.9rem;line-height:1.45}
 .quote-layout{
@@ -2856,14 +2858,15 @@ body.air31-open{overflow:hidden}
           <p data-i18n="c2_d">Montres, sacs, lunettes et petits lots lifestyle pour revente.</p>
         </div>
       </a>
-      <article class="cat">
+      <article class="cat" id="cat-chaussures">
         <button type="button" class="cat__zoom" aria-label="Agrandir l'illustration Lots de chaussures">
           <img class="cat__photo" src="images/lots-chaussures.jpg" alt="Lots de chaussures homme, femme et enfant" width="1024" height="1024">
         </button>
-        <a class="cat__b" href="https://wa.me/41765761672?text=Bonjour%20Derra%20Global%20Trading%2C%20catalogue%20lots%20chaussures%20baskets." target="_blank" rel="noopener noreferrer">
+        <div class="cat__b">
           <h3 data-i18n="c3_t">Lots Chaussures &amp; Baskets (Homme, Femme, Enfant)</h3>
           <p data-i18n="c3_d">Paires, sneakers, chaussures de ville et assortiments en lots (gros &amp; demi-gros) pour homme, femme et enfant. Sur devis selon pointures et quantités.</p>
-        </a>
+          <a class="btn btn--gold btn--sm cat__cta" href="#quoteForm" data-i18n="sc_quote">Demander un devis</a>
+        </div>
       </article>
     </div>
   </div>
@@ -3146,6 +3149,7 @@ body.air31-open{overflow:hidden}
           <option value="Tech" data-i18n="opt_tech">Tech & électronique</option>
           <option value="Accessoires" data-i18n="opt_acc">Accessoires</option>
           <option value="Sneakers & mode" data-i18n="opt_snk">Sneakers & mode</option>
+          <option value="Lots Chaussures & Baskets" data-i18n="opt_shoes">Lots Chaussures & Baskets</option>
         </select>
         <textarea name="message" required data-i18n-ph="ph_msg" placeholder="Volumes, produits, délai souhaité…"></textarea>
         <button class="btn btn--quote" type="submit" data-i18n="form_btn">Obtenir mon devis</button>
@@ -3624,7 +3628,8 @@ body.air31-open{overflow:hidden}
       form_t:'Demande de devis rapide', form_lead:'Pour recevoir un tarif précis rapidement, merci de remplir ces quelques champs.', form_btn:'Obtenir mon devis', form_cap:'Coordination Genève — Suisse',
       form_note:'Votre demande est transmise directement à la Direction (Genève) sur WhatsApp pour un devis personnalisé.',
       ph_name:'Votre nom', ph_msg:'Volumes, produits, délai souhaité…',
-      opt_tel:'Téléphonie & Protection', opt_tech:'Tech & électronique', opt_acc:'Accessoires', opt_snk:'Sneakers & mode',
+      ph_msg_shoes:'Précisez : Homme / Femme / Enfant, marques ou modèles souhaités, pointures, quantité (paires ou lots) et pays de livraison.',
+      opt_tel:'Téléphonie & Protection', opt_tech:'Tech & électronique', opt_acc:'Accessoires', opt_snk:'Sneakers & mode', opt_shoes:'Lots Chaussures & Baskets',
       opt_dest_ch:'Coordination Genève — import usine / fret', opt_dest_bf:'Agence Ouaga — boutique / distribution',
       foot_about:'Coordination &amp; logistique depuis Genève. Vente en gros usine et distribution locale à Ouagadougou, avec expéditions sous-régionales.',
       foot_nav:'Navigation', foot_contact:'Contact', foot_city:'Genève · Ouagadougou', foot_rights:'Tous droits réservés.',
@@ -3962,7 +3967,8 @@ body.air31-open{overflow:hidden}
       form_t:'Quick quote request', form_lead:'To receive an accurate quote quickly, please fill in these few fields.', form_btn:'Get my quote', form_cap:'Geneva coordination — Switzerland',
       form_note:'Your request is sent directly to the Geneva office on WhatsApp for a personalized quote.',
       ph_name:'Your name', ph_msg:'Volumes, products, preferred timing…',
-      opt_tel:'Telephony & Protection', opt_tech:'Tech & electronics', opt_acc:'Accessories', opt_snk:'Sneakers & fashion',
+      ph_msg_shoes:'Specify: Men / Women / Children, desired brands or models, sizes, quantity (pairs or lots) and delivery country.',
+      opt_tel:'Telephony & Protection', opt_tech:'Tech & electronics', opt_acc:'Accessories', opt_snk:'Sneakers & fashion', opt_shoes:'Shoe & Sneaker Lots',
       opt_dest_ch:'Geneva coordination — factory import / freight', opt_dest_bf:'Ouaga agency — shop / distribution',
       foot_about:'Coordination &amp; logistics from Geneva. Factory wholesale and local distribution in Ouagadougou, with sub-regional shipping.',
       foot_nav:'Navigation', foot_contact:'Contact', foot_city:'Geneva · Ouagadougou', foot_rights:'All rights reserved.',
@@ -5623,6 +5629,24 @@ body.air31-open{overflow:hidden}
       e.preventDefault();
       e.stopPropagation();
       openLb(lotsImg.getAttribute('src'), lotsImg.alt, [lotsImg.getAttribute('src')]);
+    });
+  }
+
+  const lotsQuote = document.querySelector('#cat-chaussures .cat__cta');
+  if(lotsQuote){
+    lotsQuote.addEventListener('click', (e) => {
+      e.preventDefault();
+      const form = document.getElementById('quoteForm');
+      const sel = form.querySelector('select[name="cat"]');
+      const msg = form.querySelector('textarea[name="message"]');
+      if(sel) sel.value = 'Lots Chaussures & Baskets';
+      if(msg){
+        msg.setAttribute('data-i18n-ph', 'ph_msg_shoes');
+        const hint = I18N[lang] && I18N[lang].ph_msg_shoes;
+        if(hint) msg.placeholder = hint;
+      }
+      if(history.replaceState) history.replaceState(null, '', '#quoteForm');
+      form.scrollIntoView({ behavior:'smooth', block:'start' });
     });
   }
 
