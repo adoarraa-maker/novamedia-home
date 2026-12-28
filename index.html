@@ -92,6 +92,8 @@ p{margin:0}
 .btn--gold{background:var(--gold);color:var(--navy);box-shadow:0 8px 22px rgba(201,162,39,.32)}
 .btn--gold:hover{background:var(--gold-2)}
 .btn--navy{background:var(--navy);color:#fff}
+.btn--quote{background:#EA580C;color:#fff}
+.btn--quote:hover{background:#C2410C}
 .btn--ghost{border:1.5px solid rgba(255,255,255,.28);color:#fff}
 .btn--ghost:hover{background:rgba(255,255,255,.08)}
 .btn--line{border:1.5px solid var(--line);background:var(--paper)}
@@ -879,6 +881,7 @@ body.lb-open{overflow:hidden}
 }
 .form textarea{min-height:120px;resize:vertical}
 .form small{color:var(--muted)}
+.form__lead{margin:0;color:var(--muted);font-size:.9rem;line-height:1.45}
 
 footer{background:var(--navy);color:#d9d3c4;padding:48px 0 24px}
 .foot{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:28px;margin-bottom:28px}
@@ -2929,7 +2932,8 @@ body.air31-open{overflow:hidden}
           </div>
         </div>
         <form class="form" id="quoteForm">
-          <h3 data-i18n="form_t">Demande de devis</h3>
+          <h3 data-i18n="form_t">Demande de devis rapide</h3>
+          <p class="form__lead" data-i18n="form_lead">Pour recevoir un tarif précis rapidement, merci de remplir ces quelques champs.</p>
           <input type="text" name="name" required data-i18n-ph="ph_name" placeholder="Votre nom">
           <select name="cat" aria-label="Catalogue">
             <option value="Téléphonie & Protection" data-i18n="opt_tel">Téléphonie & Protection</option>
@@ -2942,7 +2946,7 @@ body.air31-open{overflow:hidden}
             <option value="bf" data-i18n="opt_dest_bf">Agence Ouaga — boutique / distribution</option>
           </select>
           <textarea name="message" required data-i18n-ph="ph_msg" placeholder="Volumes, produits, délai souhaité…"></textarea>
-          <button class="btn btn--navy" type="submit" data-i18n="form_btn">Envoyer via WhatsApp</button>
+          <button class="btn btn--quote" type="submit" data-i18n="form_btn">Obtenir mon devis</button>
           <small data-i18n="form_note">Le message s’ouvre dans WhatsApp, prêt à être envoyé.</small>
         </form>
       </div>
@@ -3432,7 +3436,7 @@ body.air31-open{overflow:hidden}
       co_pick:'Boutique & retrait', co_pick_d:'Vente au détail en boutique à Ouagadougou, et retrait après dédouanement pour les cartons usine.',
       co_addr:'📍 Quartier Toudoubweogo (proximité CSPS De Polesgo / Paroisse Saint Jean), Ouagadougou',
       co_maps:'Ouvrir l\'itinéraire Google Maps',
-      form_t:'Demande de devis', form_btn:'Envoyer via WhatsApp',
+      form_t:'Demande de devis rapide', form_lead:'Pour recevoir un tarif précis rapidement, merci de remplir ces quelques champs.', form_btn:'Obtenir mon devis',
       form_note:'Le message s’ouvre dans WhatsApp, vers la Direction Genève ou l’Agence Ouaga selon votre choix.',
       ph_name:'Votre nom', ph_msg:'Volumes, produits, délai souhaité…',
       opt_tel:'Téléphonie & Protection', opt_tech:'Tech & électronique', opt_acc:'Accessoires', opt_snk:'Sneakers & mode',
@@ -3765,7 +3769,7 @@ body.air31-open{overflow:hidden}
       co_pick:'Shop & pickup', co_pick_d:'Retail in-store in Ouagadougou, and pickup after customs for factory cartons.',
       co_addr:'📍 Toudoubweogo district (near CSPS De Polesgo / Saint Jean Parish), Ouagadougou',
       co_maps:'Open Google Maps directions',
-      form_t:'Quote request', form_btn:'Send via WhatsApp',
+      form_t:'Quick quote request', form_lead:'To receive an accurate quote quickly, please fill in these few fields.', form_btn:'Get my quote',
       form_note:'The message opens in WhatsApp, to Geneva HQ or the Ouaga agency depending on your choice.',
       ph_name:'Your name', ph_msg:'Volumes, products, preferred timing…',
       opt_tel:'Telephony & Protection', opt_tech:'Tech & electronics', opt_acc:'Accessories', opt_snk:'Sneakers & fashion',
