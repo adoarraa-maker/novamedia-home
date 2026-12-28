@@ -473,6 +473,15 @@ a.shop-card:hover,a.shop-card:focus-visible,
   font-size:.68rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;
   padding:6px 11px;border-radius:999px;box-shadow:0 6px 16px rgba(11,23,48,.18);
 }
+.shop-card__badge--quote{
+  max-width:calc(100% - 58px);
+  white-space:normal;
+  line-height:1.25;
+  letter-spacing:.04em;
+}
+.shop-card__note{
+  margin:0;color:var(--muted);font-size:.78rem;line-height:1.45;
+}
 .shop-card__b{padding:18px 20px 22px;display:flex;flex-direction:column;flex:1;gap:8px}
 .shop-card__b h3{font-weight:800;font-size:1.12rem;letter-spacing:-.02em;line-height:1.25}
 .shop-card__b p{color:var(--muted);font-size:.88rem;flex:1}
@@ -1894,18 +1903,20 @@ body.air31-open{overflow:hidden}
       </article>
       <article class="shop-card" id="cat-onglerie">
         <figure class="shop-card__visual">
-          <span class="shop-card__badge" data-i18n="sc5_badge">Beauté</span>
+          <span class="shop-card__badge shop-card__badge--quote" data-i18n="sc_order">Sur commande / devis</span>
           <img src="images/kit-onglerie.jpg" alt="Kit complet d’onglerie avec faux ongles, lampe UV, ponceuse et vernis" width="1024" height="768" style="width:100%;height:200px;object-fit:contain;object-position:center;background:#fff;padding:10px;">
         </figure>
         <div class="shop-card__b">
           <h3 data-i18n="sc5_t">Kit Onglerie &amp; Prothèses</h3>
           <p data-i18n="sc5_d">Kits complets, prothèses d'ongles, lampes, ponceuses et accessoires pro.</p>
+          <p class="shop-card__note" data-i18n="sc_ship">Expédition internationale (Europe, Canada, Afrique). Devis établi en CHF, EUR, USD ou FCFA.</p>
+          <p class="shop-card__price" data-i18n="sc_quote_px">Sur devis (selon quantité &amp; pays)</p>
           <a class="btn btn--gold btn--sm shop-card__cta" href="#quoteForm" data-i18n="sc_quote">Demander un devis</a>
         </div>
       </article>
       <article class="shop-card" id="cat-booster">
         <figure class="shop-card__visual shop-gallery" data-gallery>
-          <span class="shop-card__badge" data-i18n="sc6_badge">Auto</span>
+          <span class="shop-card__badge shop-card__badge--quote" data-i18n="sc_order">Sur commande / devis</span>
           <div class="shop-gallery__stage">
             <img src="images/booster-yp02-kit.jpg" alt="Booster de batterie auto YP02 avec pinces, câble USB et housse" width="1024" height="768">
             <button type="button" class="shop-gallery__nav shop-gallery__nav--prev" aria-label="Photo précédente">‹</button>
@@ -1920,17 +1931,21 @@ body.air31-open{overflow:hidden}
         <div class="shop-card__b">
           <h3 data-i18n="sc6_t">Booster de Batterie Auto YP02</h3>
           <p data-i18n="sc6_d">Démarrage d'urgence 12V, batterie externe USB et lampe LED intégrée.</p>
+          <p class="shop-card__note" data-i18n="sc_ship">Expédition internationale (Europe, Canada, Afrique). Devis établi en CHF, EUR, USD ou FCFA.</p>
+          <p class="shop-card__price" data-i18n="sc_quote_px">Sur devis (selon quantité &amp; pays)</p>
           <a class="btn btn--gold btn--sm shop-card__cta" href="#quoteForm" data-i18n="sc_quote">Demander un devis</a>
         </div>
       </article>
       <article class="shop-card" id="cat-obd2">
         <figure class="shop-card__visual">
-          <span class="shop-card__badge" data-i18n="sc7_badge">Diagnostic</span>
+          <span class="shop-card__badge shop-card__badge--quote" data-i18n="sc_order">Sur commande / devis</span>
           <img src="images/scanner-launch-cr3001.jpg" alt="Scanner diagnostic LAUNCH CR3001 avec câble et prise OBD2" width="1024" height="768" style="width:100%;height:200px;object-fit:contain;object-position:center;background:#fff;padding:10px;">
         </figure>
         <div class="shop-card__b">
           <h3 data-i18n="sc7_t">Scanner Diagnostic OBD2</h3>
           <p data-i18n="sc7_d">Lecture et effacement des codes erreurs moteur, compatible toutes marques.</p>
+          <p class="shop-card__note" data-i18n="sc_ship">Expédition internationale (Europe, Canada, Afrique). Devis établi en CHF, EUR, USD ou FCFA.</p>
+          <p class="shop-card__price" data-i18n="sc_quote_px">Sur devis (selon quantité &amp; pays)</p>
           <a class="btn btn--gold btn--sm shop-card__cta" href="#quoteForm" data-i18n="sc_quote">Demander un devis</a>
         </div>
       </article>
@@ -3392,9 +3407,11 @@ body.air31-open{overflow:hidden}
       air31_audio_d:'Son stéréo haute fidélité, commandes tactiles. Test audio garanti à la boutique.',
       air31_pay_t:'Paiement de la marchandise',
       sc_cta:'Découvrir la gamme', sc_soon:'Bientôt disponible', sc_quote:'Demander un devis',
-      sc5_badge:'Beauté', sc5_t:'Kit Onglerie &amp; Prothèses', sc5_d:'Kits complets, prothèses d\'ongles, lampes, ponceuses et accessoires pro.',
-      sc6_badge:'Auto', sc6_t:'Booster de Batterie Auto YP02', sc6_d:'Démarrage d\'urgence 12V, batterie externe USB et lampe LED intégrée.',
-      sc7_badge:'Diagnostic', sc7_t:'Scanner Diagnostic OBD2', sc7_d:'Lecture et effacement des codes erreurs moteur, compatible toutes marques.',
+      sc_order:'Sur commande / devis', sc_quote_px:'Sur devis (selon quantité &amp; pays)',
+      sc_ship:'Expédition internationale (Europe, Canada, Afrique). Devis établi en CHF, EUR, USD ou FCFA.',
+      sc5_t:'Kit Onglerie &amp; Prothèses', sc5_d:'Kits complets, prothèses d\'ongles, lampes, ponceuses et accessoires pro.',
+      sc6_t:'Booster de Batterie Auto YP02', sc6_d:'Démarrage d\'urgence 12V, batterie externe USB et lampe LED intégrée.',
+      sc7_t:'Scanner Diagnostic OBD2', sc7_d:'Lecture et effacement des codes erreurs moteur, compatible toutes marques.',
       t1_t:'Fret aérien express & maritime sécurisé', t1_s:'Chine ➔ Burkina Faso',
       t2_t:'Dédouanement géré de bout en bout', t2_s:'Formalités prises en charge',
       t3_t:'Retrait direct à Ouagadougou', t3_s:'Remise sécurisée sur place',
@@ -3728,9 +3745,11 @@ body.air31-open{overflow:hidden}
       air31_audio_d:'Hi-fi stereo sound, touch controls. In-store audio test guaranteed.',
       air31_pay_t:'Payment for the goods',
       sc_cta:'Discover the range', sc_soon:'Coming soon', sc_quote:'Request a quote',
-      sc5_badge:'Beauty', sc5_t:'Nail kit &amp; nail extensions', sc5_d:'Complete kits, nail extensions, lamps, drills and professional accessories.',
-      sc6_badge:'Auto', sc6_t:'YP02 car battery booster', sc6_d:'12V emergency start, USB power bank and built-in LED lamp.',
-      sc7_badge:'Diagnostic', sc7_t:'OBD2 diagnostic scanner', sc7_d:'Read and clear engine fault codes, compatible with all brands.',
+      sc_order:'Made to order / quote', sc_quote_px:'Price on request (by quantity &amp; country)',
+      sc_ship:'International shipping (Europe, Canada, Africa). Quotes issued in CHF, EUR, USD or FCFA.',
+      sc5_t:'Nail kit &amp; nail extensions', sc5_d:'Complete kits, nail extensions, lamps, drills and professional accessories.',
+      sc6_t:'YP02 car battery booster', sc6_d:'12V emergency start, USB power bank and built-in LED lamp.',
+      sc7_t:'OBD2 diagnostic scanner', sc7_d:'Read and clear engine fault codes, compatible with all brands.',
       t1_t:'Secure express air & sea freight', t1_s:'China ➔ Burkina Faso',
       t2_t:'End-to-end customs clearance', t2_s:'Formalities handled for you',
       t3_t:'Direct pickup in Ouagadougou', t3_s:'Secure handover on site',
