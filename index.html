@@ -490,6 +490,16 @@ a.shop-card:hover,a.shop-card:focus-visible,
 .price-old{text-decoration:line-through;color:#94a3b8;font-weight:650;margin-right:.35em}
 .price-promo{color:#9a3412;font-weight:800}
 .shop-card__cta{margin-top:12px;align-self:flex-start}
+.shop-card__unit{
+  display:inline-flex;align-self:flex-start;
+  margin-top:8px;
+  color:var(--muted);
+  font-size:.74rem;font-weight:700;line-height:1.35;
+  text-decoration:none;
+}
+.shop-card__unit:hover,.shop-card__unit:focus-visible{
+  color:var(--navy);text-decoration:underline;
+}
 .shop-card__visual.shop-gallery{
   display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;
   height:auto;
@@ -1934,6 +1944,7 @@ body.air31-open{overflow:hidden}
           <p class="shop-card__note" data-i18n="sc_ship">Expédition internationale (Europe, Canada, Afrique). Devis établi en CHF, EUR, USD ou FCFA.</p>
           <p class="shop-card__price" data-i18n="sc_quote_px">Sur devis (selon quantité &amp; pays)</p>
           <a class="btn btn--gold btn--sm shop-card__cta" href="#quoteForm" data-i18n="sc_quote">Demander un devis</a>
+          <a class="shop-card__unit" href="https://autodia.ch" target="_blank" rel="noopener noreferrer" data-i18n="sc_unit">Acheter à l'unité (Suisse) → autodia.ch</a>
         </div>
       </article>
       <article class="shop-card" id="cat-obd2">
@@ -1947,6 +1958,7 @@ body.air31-open{overflow:hidden}
           <p class="shop-card__note" data-i18n="sc_ship">Expédition internationale (Europe, Canada, Afrique). Devis établi en CHF, EUR, USD ou FCFA.</p>
           <p class="shop-card__price" data-i18n="sc_quote_px">Sur devis (selon quantité &amp; pays)</p>
           <a class="btn btn--gold btn--sm shop-card__cta" href="#quoteForm" data-i18n="sc_quote">Demander un devis</a>
+          <a class="shop-card__unit" href="https://autodia.ch" target="_blank" rel="noopener noreferrer" data-i18n="sc_unit">Acheter à l'unité (Suisse) → autodia.ch</a>
         </div>
       </article>
     </div>
@@ -3406,7 +3418,7 @@ body.air31-open{overflow:hidden}
       air31_audio_t:'Audio',
       air31_audio_d:'Son stéréo haute fidélité, commandes tactiles. Test audio garanti à la boutique.',
       air31_pay_t:'Paiement de la marchandise',
-      sc_cta:'Découvrir la gamme', sc_soon:'Bientôt disponible', sc_quote:'Demander un devis',
+      sc_cta:'Découvrir la gamme', sc_soon:'Bientôt disponible', sc_quote:'Demander un devis', sc_unit:'Acheter à l\'unité (Suisse) → autodia.ch',
       sc_order:'Sur commande / devis', sc_quote_px:'Sur devis (selon quantité &amp; pays)',
       sc_ship:'Expédition internationale (Europe, Canada, Afrique). Devis établi en CHF, EUR, USD ou FCFA.',
       sc5_t:'Kit Onglerie &amp; Prothèses', sc5_d:'Kits complets, prothèses d\'ongles, lampes, ponceuses et accessoires pro.',
@@ -3744,7 +3756,7 @@ body.air31-open{overflow:hidden}
       air31_audio_t:'Audio',
       air31_audio_d:'Hi-fi stereo sound, touch controls. In-store audio test guaranteed.',
       air31_pay_t:'Payment for the goods',
-      sc_cta:'Discover the range', sc_soon:'Coming soon', sc_quote:'Request a quote',
+      sc_cta:'Discover the range', sc_soon:'Coming soon', sc_quote:'Request a quote', sc_unit:'Buy individually (Switzerland) → autodia.ch',
       sc_order:'Made to order / quote', sc_quote_px:'Price on request (by quantity &amp; country)',
       sc_ship:'International shipping (Europe, Canada, Africa). Quotes issued in CHF, EUR, USD or FCFA.',
       sc5_t:'Nail kit &amp; nail extensions', sc5_d:'Complete kits, nail extensions, lamps, drills and professional accessories.',
