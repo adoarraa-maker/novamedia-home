@@ -237,6 +237,17 @@ nav.main .wa-pair{display:none}
   margin:14px auto 0;max-width:64ch;
   color:rgba(255,255,255,.82);font-size:1.05rem;line-height:1.5;
 }
+.hero-axes{
+  list-style:none;margin:16px auto 0;padding:0;
+  display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;
+}
+.hero-axes li{
+  padding:6px 12px;border-radius:999px;
+  border:1px solid rgba(255,255,255,.28);
+  background:rgba(255,255,255,.06);
+  color:#fff;font-size:.84rem;font-weight:600;letter-spacing:.01em;line-height:1.3;
+  white-space:nowrap;
+}
 .hero__stage{position:relative;max-width:var(--max);margin:0 auto;padding:28px 24px 28px;min-height:560px}
 .slides{position:relative;min-height:560px}
 .slide{
@@ -1255,6 +1266,8 @@ body.policy-open{overflow:hidden}
   .steps{grid-template-columns:1fr}
   .hero-hook{padding:28px 20px 0}
   .hero-hook__sub{font-size:.98rem}
+  .hero-axes{margin-top:14px;gap:7px}
+  .hero-axes li{font-size:.78rem;padding:5px 10px}
   .hero__stage{padding:22px 20px 20px}
   .slides{min-height:auto}
   .slide{gap:24px}
@@ -1662,6 +1675,11 @@ body.air31-open{overflow:hidden}
   <div class="hero-hook">
     <p class="hero-hook__title" data-i18n-html="hero_hook_t">Ne voyagez plus en Chine.<br><em>Faites venir la Chine à vous.</em></p>
     <p class="hero-hook__sub" data-i18n="hero_hook_s">Économisez billets d’avion, hôtels et déplacements : nous sourçons, achetons et livrons vos marchandises directement jusqu’à Ouagadougou, dédouanement inclus.</p>
+    <ul class="hero-axes" aria-label="Axes logistiques">
+      <li data-i18n="hero_axis_cn">Chine → Burkina / Afrique</li>
+      <li data-i18n="hero_axis_eu">Suisse / Europe → Burkina</li>
+      <li data-i18n="hero_axis_bf">Burkina → Suisse / Europe</li>
+    </ul>
   </div>
   <div class="hero__stage">
     <div class="slides" id="slides">
@@ -3448,6 +3466,7 @@ body.air31-open{overflow:hidden}
       h0_sub:'Approvisionnement direct usine Shenzhen par cartons : blocs chargeurs GaN/PD, câbles renforcés, verres trempés 9D et coques antichoc pour revendeurs.',
       hero_hook_t:'Ne voyagez plus en Chine.<br><em>Faites venir la Chine à vous.</em>',
       hero_hook_s:'Économisez billets d’avion, hôtels et déplacements : nous sourçons, achetons et livrons vos marchandises directement jusqu’à Ouagadougou, dédouanement inclus.',
+      hero_axis_cn:'Chine → Burkina / Afrique', hero_axis_eu:'Suisse / Europe → Burkina', hero_axis_bf:'Burkina → Suisse / Europe',
       h1_eye:'Tech & électronique',
       h1_title:'Volumes usine,<br><em>livrés à Ouagadougou.</em>',
       h1_sub:'Smartphones, audio, accessoires connectés et lots tech sélectionnés en usine. Acheminement cargo sécurisé, suivi d’expédition, dédouanement géré de bout en bout.',
@@ -3796,6 +3815,7 @@ body.air31-open{overflow:hidden}
       h0_sub:'Direct Shenzhen factory supply by carton: GaN/PD charger blocks, reinforced cables, 9D tempered glass and shockproof cases for resellers.',
       hero_hook_t:'Stop traveling to China.<br><em>Bring China to you.</em>',
       hero_hook_s:'Save on flights, hotels and travel: we source, buy and deliver your goods directly to Ouagadougou, customs clearance included.',
+      hero_axis_cn:'China → Burkina / Africa', hero_axis_eu:'Switzerland / Europe → Burkina', hero_axis_bf:'Burkina → Switzerland / Europe',
       h1_eye:'Tech & electronics',
       h1_title:'Factory volumes,<br><em>delivered in Ouagadougou.</em>',
       h1_sub:'Smartphones, audio, connected accessories and tech lots from the factory. Secure cargo routing, shipment tracking, end-to-end customs clearance.',
