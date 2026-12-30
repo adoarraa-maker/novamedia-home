@@ -466,6 +466,33 @@ body{
   color:#0B1730;
   font-size:.78rem;
 }
+.pay-float{
+  position:fixed;
+  left:18px;
+  bottom:86px;
+  z-index:9998;
+  display:inline-flex;
+  align-items:center;
+  max-width:calc(100vw - 36px);
+  padding:6px 11px;
+  border-radius:999px;
+  background:#C9A227;
+  color:#0B1730;
+  border:1px solid rgba(11,23,48,.08);
+  box-shadow:0 6px 16px rgba(11,23,48,.16);
+  text-decoration:none;
+  font-size:.68rem;
+  font-weight:750;
+  letter-spacing:.01em;
+  line-height:1.2;
+  white-space:nowrap;
+}
+.pay-float:hover,
+.pay-float:focus-visible{
+  background:#E3C86B;
+  color:#0B1730;
+}
+.pay-float__short{display:none}
 .commerce-cart{
   position:fixed;
   top:0;
@@ -734,9 +761,27 @@ body{
 }
 @media (max-width:560px){
   .commerce-cart-fab{left:12px;bottom:14px}
+  .pay-float{left:12px;bottom:76px}
   .commerce-cart{padding:16px}
   .commerce-item{grid-template-columns:54px minmax(0,1fr) 58px 28px}
   .commerce-item b{grid-column:2 / 4}
   .commerce-receipt dl div{display:block}
   .commerce-receipt dd{text-align:left;margin-top:3px}
+}
+@media (max-width:440px){
+  .pay-float{
+    padding:5px 9px;
+    font-size:.64rem;
+  }
+  .pay-float__full{display:none}
+  .pay-float__short{display:inline}
+}
+@media (max-width:410px){
+  .pay-float{
+    max-width:118px;
+    white-space:normal;
+    text-align:center;
+    line-height:1.15;
+    padding:5px 8px;
+  }
 }
