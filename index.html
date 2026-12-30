@@ -426,6 +426,33 @@ nav.main .wa-pair{display:none}
 .flags__logi{
   margin:0;font-size:.8rem;line-height:1.55;color:var(--muted);
 }
+.flags__world{
+  max-width:min(720px,calc(100% - 32px));
+  margin:14px auto 4px;
+  padding:13px 16px 14px;
+  text-align:left;
+  background:var(--paper);
+  border:1px solid var(--line);
+  border-radius:14px;
+}
+.flags__world-t{
+  margin:0 0 6px;
+  color:var(--navy);
+  font-size:.9rem;
+  font-weight:800;
+  line-height:1.35;
+}
+.flags__world p:last-child{
+  margin:0;
+  color:var(--muted);
+  font-size:.82rem;
+  line-height:1.55;
+}
+@media (max-width:700px){
+  .flags__world{margin-top:12px;padding:12px 14px}
+  .flags__world-t{font-size:.86rem}
+  .flags__world p:last-child{font-size:.8rem}
+}
 
 .trust{background:var(--paper);border-bottom:1px solid var(--line)}
 .trust__in{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;padding:28px 24px}
@@ -1855,6 +1882,10 @@ body.air31-open{overflow:hidden}
       <li>NE Niamey (Niger)</li>
     </ul>
     <p class="flags__logi" data-i18n="flags_logi">Fret direct Guangzhou (aérien express &amp; maritime) vers Ouagadougou, Abidjan, Accra, Bamako, Conakry, Cotonou, Dakar, Douala, Lagos, Lomé, Niamey. Relais express également disponible au départ de Ouagadougou.</p>
+    <aside class="flags__world">
+      <p class="flags__world-t" data-i18n="flags_world_t">🌍 Expédition Mondiale (DDP)</p>
+      <p data-i18n="flags_world_d">Expédition directe depuis la Chine également disponible vers l'Europe (Suisse, France, Belgique...), le Canada et les États-Unis (aérien express ou maritime, dédouané DDP). Devis internationaux établis en CHF, EUR ou USD.</p>
+    </aside>
   </div>
 </div>
 <section class="verre-demo verre-demo--home" id="demo-accueil">
@@ -3510,6 +3541,8 @@ body.air31-open{overflow:hidden}
       flags_banner:'<b>BF Ouagadougou</b> (Siège / Retrait direct boutique &amp; Agence)',
       flags_cities:'<li>CI Abidjan (Côte d\'Ivoire)</li><li>GH Accra (Ghana)</li><li>ML Bamako (Mali)</li><li>GN Conakry (Guinée)</li><li>BJ Cotonou (Bénin)</li><li>SN Dakar (Sénégal)</li><li>CM Douala &amp; Yaoundé (Cameroun)</li><li>CH Genève (Suisse — Coordination &amp; Direction)</li><li>CN Guangzhou (Chine — Hub départ usines)</li><li>NG Lagos (Nigeria)</li><li>TG Lomé (Togo)</li><li>NE Niamey (Niger)</li>',
       flags_logi:'Fret direct Guangzhou (aérien express &amp; maritime) vers Ouagadougou, Abidjan, Accra, Bamako, Conakry, Cotonou, Dakar, Douala, Lagos, Lomé, Niamey. Relais express également disponible au départ de Ouagadougou.',
+      flags_world_t:'🌍 Expédition Mondiale (DDP)',
+      flags_world_d:'Expédition directe depuis la Chine également disponible vers l\'Europe (Suisse, France, Belgique...), le Canada et les États-Unis (aérien express ou maritime, dédouané DDP). Devis internationaux établis en CHF, EUR ou USD.',
       fl_cn:'Guangzhou', fl_ch:'Genève', fl_ci:'Abidjan', fl_sn:'Dakar', fl_ml:'Bamako', fl_tg:'Lomé',
       fl_bf:'Ouagadougou', fl_bf_cap:'Monument des Héros Nationaux &amp; Martyrs — Ouagadougou (Siège Hub)', fl_bj:'Cotonou', fl_gh:'Accra', fl_ng:'Lagos', fl_cm:'Douala &amp; Yaoundé', fl_gn:'Conakry', fl_ne:'Niamey',
       cat_eye:'Autres catalogues', cat_title:'Tech, accessoires lifestyle &amp; sneakers',
@@ -3858,6 +3891,8 @@ body.air31-open{overflow:hidden}
       flags_banner:'<b>BF Ouagadougou</b> (HQ / Direct shop &amp; agency pickup)',
       flags_cities:'<li>CI Abidjan (Côte d\'Ivoire)</li><li>GH Accra (Ghana)</li><li>ML Bamako (Mali)</li><li>GN Conakry (Guinea)</li><li>BJ Cotonou (Benin)</li><li>SN Dakar (Senegal)</li><li>CM Douala &amp; Yaoundé (Cameroon)</li><li>CH Geneva (Switzerland — Coordination &amp; Direction)</li><li>CN Guangzhou (China — Factory departure hub)</li><li>NG Lagos (Nigeria)</li><li>TG Lomé (Togo)</li><li>NE Niamey (Niger)</li>',
       flags_logi:'Direct freight from Guangzhou (express air &amp; sea) to Ouagadougou, Abidjan, Accra, Bamako, Conakry, Cotonou, Dakar, Douala, Lagos, Lomé, Niamey. Express relay also available from Ouagadougou.',
+      flags_world_t:'🌍 Worldwide shipping (DDP)',
+      flags_world_d:'Direct shipping from China is also available to Europe (Switzerland, France, Belgium...), Canada and the United States (express air or sea, DDP cleared). International quotes are issued in CHF, EUR or USD.',
       fl_cn:'Guangzhou', fl_ch:'Geneva', fl_ci:'Abidjan', fl_sn:'Dakar', fl_ml:'Bamako', fl_tg:'Lomé',
       fl_bf:'Ouagadougou', fl_bf_cap:'National Heroes &amp; Martyrs Monument — Ouagadougou (HQ Hub)', fl_bj:'Cotonou', fl_gh:'Accra', fl_ng:'Lagos', fl_cm:'Douala &amp; Yaoundé', fl_gn:'Conakry', fl_ne:'Niamey',
       cat_eye:'Other catalogs', cat_title:'Tech, lifestyle accessories &amp; sneakers',
