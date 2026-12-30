@@ -795,11 +795,11 @@ body.lb-open{overflow:hidden}
 .fret-card li{margin:7px 0;line-height:1.45}
 .fret-card b{color:var(--navy)}
 .fret-card__tag{
-  display:inline-block;font-size:.68rem;font-weight:800;letter-spacing:.08em;
-  text-transform:uppercase;color:var(--gold);margin:0 0 8px;
+  display:inline-block;max-width:100%;font-size:.68rem;font-weight:800;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--gold);margin:0 0 8px;line-height:1.4;
 }
 .fret-card--std{border-top:4px solid var(--gold)}
-.fret-card--exp{border-top:4px solid var(--gold-2);background:#FFF9EC}
+.fret-card--rules{border-top:4px solid var(--gold-2);background:#FFF9EC}
 .fret-card--sea{border-top:4px solid #122445}
 .fret-card--west{border-top:4px solid var(--ok)}
 .fret-cta{display:flex;justify-content:center;margin-top:22px}
@@ -2910,27 +2910,29 @@ body.air31-open{overflow:hidden}
       </div>
       <div class="fret-grid">
         <article class="fret-card fret-card--std">
-          <p class="fret-card__tag" data-i18n="fret_std_tag">Délai : 2 à 3 semaines</p>
+          <p class="fret-card__tag" data-i18n="fret_std_tag">Délai : 2 à 3 semaines (MCO ~2 sem. / LTA ~3 sem.)</p>
           <h3 data-i18n="fret_std_t">Fret Aérien Standard</h3>
           <ul data-i18n-html="fret_std_list">
-            <li>Marchandises ordinaires / Colis : <b>9 500 FCFA / kg</b> (MCO)</li>
-            <li>LTA : <b>12 000 FCFA / kg</b></li>
-            <li>Téléphone : <b>15 000 FCFA / pièce</b></li>
-            <li>PC / Ordinateur portable : <b>30 000 FCFA / pièce</b></li>
-          </ul>
-        </article>
-        <article class="fret-card fret-card--exp">
-          <p class="fret-card__tag" data-i18n="fret_exp_tag">Délai : moins de 5 jours</p>
-          <h3 data-i18n="fret_exp_t">Fret Aérien Express</h3>
-          <ul data-i18n-html="fret_exp_list">
-            <li><b>13 000 FCFA / kg</b></li>
+            <li>Produits sans batterie : <b>11 500 FCFA / kg</b></li>
+            <li>Ordinateurs : <b>12 000 FCFA / kg</b></li>
+            <li>Produits avec batterie, poudre, pommade, savon, bougies, thé, liquide et tout colis &gt; 45 kg : <b>12 500 FCFA / kg</b></li>
           </ul>
         </article>
         <article class="fret-card fret-card--sea">
-          <p class="fret-card__tag" data-i18n="fret_sea_tag">Délai : env. 45 jours</p>
+          <p class="fret-card__tag" data-i18n="fret_sea_tag">Délai : env. 2 à 3 mois</p>
           <h3 data-i18n="fret_sea_t">Fret Maritime Bateau</h3>
           <ul data-i18n-html="fret_sea_list">
-            <li>Expédition par carton usine / conteneur (CBM) sur cotation.</li>
+            <li>Marchandises générales : <b>220 000 FCFA / CBM</b></li>
+            <li>Carreaux : <b>250 000 FCFA / CBM</b></li>
+          </ul>
+        </article>
+        <article class="fret-card fret-card--rules">
+          <p class="fret-card__tag" data-i18n="fret_rules_tag">Avant l’envoi</p>
+          <h3 data-i18n="fret_rules_t">Conditions &amp; Restrictions d’envoi</h3>
+          <ul data-i18n-html="fret_rules_list">
+            <li>Produits interdits / restreints : pas de téléphone ni de miroir (nous contacter avant l’envoi de tout produit contenant une batterie).</li>
+            <li>Déclaration obligatoire avant livraison pour toute marchandise d’une valeur ≥ 500 000 FCFA.</li>
+            <li>Étiquetage obligatoire sur le carton : Derra Global Trading, numéro de réception à Ouagadougou (+226 07 55 47 90) et nom de la marchandise écrit en chinois (emballage en bon état requis).</li>
           </ul>
         </article>
         <article class="fret-card fret-card--west">
@@ -3560,15 +3562,15 @@ body.air31-open{overflow:hidden}
       fret_eye:'Tarifs officiels de fret',
       fret_title:'Axe Guangzhou ➔ Ouagadougou',
       fret_sub:'Tarifs indicatifs Chine ➔ Burkina Faso. Cotation finale selon volume, nature de la marchandise et délai.',
-      fret_std_tag:'Délai : 2 à 3 semaines',
+      fret_std_tag:'Délai : 2 à 3 semaines (MCO ~2 sem. / LTA ~3 sem.)',
       fret_std_t:'Fret Aérien Standard',
-      fret_std_list:'<li>Marchandises ordinaires / Colis : <b>9 500 FCFA / kg</b> (MCO)</li><li>LTA : <b>12 000 FCFA / kg</b></li><li>Téléphone : <b>15 000 FCFA / pièce</b></li><li>PC / Ordinateur portable : <b>30 000 FCFA / pièce</b></li>',
-      fret_exp_tag:'Délai : moins de 5 jours',
-      fret_exp_t:'Fret Aérien Express',
-      fret_exp_list:'<li><b>13 000 FCFA / kg</b></li>',
-      fret_sea_tag:'Délai : env. 45 jours',
+      fret_std_list:'<li>Produits sans batterie : <b>11 500 FCFA / kg</b></li><li>Ordinateurs : <b>12 000 FCFA / kg</b></li><li>Produits avec batterie, poudre, pommade, savon, bougies, thé, liquide et tout colis &gt; 45 kg : <b>12 500 FCFA / kg</b></li>',
+      fret_rules_tag:'Avant l’envoi',
+      fret_rules_t:'Conditions &amp; Restrictions d’envoi',
+      fret_rules_list:'<li>Produits interdits / restreints : pas de téléphone ni de miroir (nous contacter avant l’envoi de tout produit contenant une batterie).</li><li>Déclaration obligatoire avant livraison pour toute marchandise d’une valeur ≥ 500 000 FCFA.</li><li>Étiquetage obligatoire sur le carton : Derra Global Trading, numéro de réception à Ouagadougou (+226 07 55 47 90) et nom de la marchandise écrit en chinois (emballage en bon état requis).</li>',
+      fret_sea_tag:'Délai : env. 2 à 3 mois',
       fret_sea_t:'Fret Maritime Bateau',
-      fret_sea_list:'<li>Expédition par carton usine / conteneur (CBM) sur cotation.</li>',
+      fret_sea_list:'<li>Marchandises générales : <b>220 000 FCFA / CBM</b></li><li>Carreaux : <b>250 000 FCFA / CBM</b></li>',
       fret_west_tag:'Afrique de l’Ouest',
       fret_west_t:'Autres pays d\'Afrique de l\'Ouest',
       fret_west_list:'<li>Abidjan, Bamako, Lomé, Cotonou, Dakar, Niamey</li><li>Expéditions directes ou relais au départ de Ouagadougou sur simple demande.</li>',
@@ -3899,15 +3901,15 @@ body.air31-open{overflow:hidden}
       fret_eye:'Official freight tariffs',
       fret_title:'Guangzhou ➔ Ouagadougou corridor',
       fret_sub:'Indicative China ➔ Burkina Faso rates. Final quote depends on volume, goods type and timing.',
-      fret_std_tag:'Lead time: 2 to 3 weeks',
+      fret_std_tag:'Lead time: 2 to 3 weeks (MCO ~2 wk / AWB ~3 wk)',
       fret_std_t:'Standard air freight',
-      fret_std_list:'<li>Ordinary goods / parcels: <b>9,500 FCFA / kg</b> (MCO)</li><li>AWB: <b>12,000 FCFA / kg</b></li><li>Phone: <b>15,000 FCFA / unit</b></li><li>PC / laptop: <b>30,000 FCFA / unit</b></li>',
-      fret_exp_tag:'Lead time: under 5 days',
-      fret_exp_t:'Express air freight',
-      fret_exp_list:'<li><b>13,000 FCFA / kg</b></li>',
-      fret_sea_tag:'Lead time: about 45 days',
+      fret_std_list:'<li>Goods without battery: <b>11,500 FCFA / kg</b></li><li>Computers: <b>12,000 FCFA / kg</b></li><li>Goods with battery, powder, ointment, soap, candles, tea, liquid, and any parcel over 45 kg: <b>12,500 FCFA / kg</b></li>',
+      fret_rules_tag:'Before shipping',
+      fret_rules_t:'Shipping conditions &amp; restrictions',
+      fret_rules_list:'<li>Prohibited / restricted goods: no phones and no mirrors (contact us before sending any product that contains a battery).</li><li>Declaration required before delivery for any goods valued at 500,000 FCFA or more.</li><li>Carton labeling required: Derra Global Trading, Ouagadougou reception number (+226 07 55 47 90), and the goods name written in Chinese (packaging must be in good condition).</li>',
+      fret_sea_tag:'Lead time: about 2 to 3 months',
       fret_sea_t:'Sea freight',
-      fret_sea_list:'<li>Factory carton / container (CBM) shipment on quotation.</li>',
+      fret_sea_list:'<li>General goods: <b>220,000 FCFA / CBM</b></li><li>Tiles: <b>250,000 FCFA / CBM</b></li>',
       fret_west_tag:'West Africa',
       fret_west_t:'Other West African countries',
       fret_west_list:'<li>Abidjan, Bamako, Lomé, Cotonou, Dakar, Niamey</li><li>Direct shipments or relay from Ouagadougou on request.</li>',
