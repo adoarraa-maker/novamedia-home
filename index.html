@@ -221,7 +221,23 @@ nav.main .wa-pair{display:none}
 
 /* Carrousel */
 .hero{position:relative;overflow:hidden;background:var(--navy);color:#fff;min-height:min(88vh,780px)}
-.hero__stage{position:relative;max-width:var(--max);margin:0 auto;padding:72px 24px 28px;min-height:560px}
+.hero-hook{
+  position:relative;z-index:2;
+  max-width:920px;margin:0 auto;
+  padding:36px 24px 4px;
+  text-align:center;
+}
+.hero-hook__title{
+  margin:0;
+  font-family:var(--display);font-weight:700;letter-spacing:-.03em;line-height:1.12;
+  font-size:clamp(1.7rem,4.2vw,3.15rem);color:#fff;
+}
+.hero-hook__title em{font-style:normal;color:var(--gold-2)}
+.hero-hook__sub{
+  margin:14px auto 0;max-width:64ch;
+  color:rgba(255,255,255,.82);font-size:1.05rem;line-height:1.5;
+}
+.hero__stage{position:relative;max-width:var(--max);margin:0 auto;padding:28px 24px 28px;min-height:560px}
 .slides{position:relative;min-height:560px}
 .slide{
   position:absolute;inset:0;display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center;
@@ -784,6 +800,10 @@ body.lb-open{overflow:hidden}
 }
 .fret{margin-top:36px}
 .fret .sec__hd{margin-bottom:26px}
+.fret-ddp{
+  margin:12px auto 0;max-width:46ch;
+  color:var(--gold-2);font-weight:800;font-size:1rem;line-height:1.4;
+}
 .fret-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .fret-card{
   background:#fff;color:var(--ink);border-radius:16px;padding:20px 18px 16px;
@@ -795,11 +815,11 @@ body.lb-open{overflow:hidden}
 .fret-card li{margin:7px 0;line-height:1.45}
 .fret-card b{color:var(--navy)}
 .fret-card__tag{
-  display:inline-block;font-size:.68rem;font-weight:800;letter-spacing:.08em;
-  text-transform:uppercase;color:var(--gold);margin:0 0 8px;
+  display:inline-block;max-width:100%;font-size:.68rem;font-weight:800;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--gold);margin:0 0 8px;line-height:1.4;
 }
 .fret-card--std{border-top:4px solid var(--gold)}
-.fret-card--exp{border-top:4px solid var(--gold-2);background:#FFF9EC}
+.fret-card--rules{border-top:4px solid var(--gold-2);background:#FFF9EC;padding-bottom:32px}
 .fret-card--sea{border-top:4px solid #122445}
 .fret-card--west{border-top:4px solid var(--ok)}
 .fret-cta{display:flex;justify-content:center;margin-top:22px}
@@ -815,6 +835,29 @@ body.lb-open{overflow:hidden}
   border:1px solid rgba(227,200,107,.45);
   box-shadow:0 8px 22px rgba(0,0,0,.18);
   font-size:.88rem;line-height:1.55;font-weight:600;text-align:left;
+}
+.fret-transit{
+  margin:18px auto 0;max-width:720px;
+  display:flex;align-items:center;gap:14px;
+  padding:12px 16px;border-radius:16px;
+  background:rgba(255,253,248,.96);color:var(--navy);
+  border:1px solid rgba(227,200,107,.45);
+  box-shadow:0 8px 22px rgba(0,0,0,.18);
+}
+.fret-transit img{
+  width:72px;height:72px;border-radius:50%;object-fit:cover;object-position:50% 18%;
+  flex:none;border:2px solid var(--gold);background:#fff;
+}
+.fret-transit__txt{min-width:0;flex:1}
+.fret-transit__txt b{display:block;font-size:1rem;line-height:1.25}
+.fret-transit__txt span{display:block;margin-top:2px;color:var(--muted);font-size:.82rem;line-height:1.35}
+.fret-transit__txt a{display:inline-block;margin-top:4px;font-weight:800;color:var(--navy);text-decoration:none;white-space:nowrap}
+.fret-transit__txt a:hover{color:var(--gold)}
+.fret-transit .btn{margin-left:auto;flex:none}
+@media (max-width:560px){
+  .fret-transit{flex-wrap:wrap;align-items:center}
+  .fret-transit__txt{flex:1 1 180px}
+  .fret-transit .btn{margin-left:0;width:100%}
 }
 .verre-demo{margin:28px 0;padding:8px 0 4px}
 .verre-demo h2,.verre-demo h3{text-align:center;margin:0 0 16px}
@@ -850,15 +893,29 @@ body.lb-open{overflow:hidden}
 .cta-band__act{display:flex;flex-direction:column;gap:8px;align-items:flex-end}
 .cta-band .wa-pair{justify-content:flex-end}
 
-.contact__in{
+.contact-poles{display:grid;gap:22px}
+.contact-row{
   display:grid;
-  grid-template-columns:minmax(0,1.15fr) minmax(280px,.82fr);
-  grid-template-areas:"main aside";
-  gap:28px;
+  grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);
+  gap:22px;
   align-items:stretch;
 }
-.contact__main{grid-area:main;min-width:0}
-.contact__aside{grid-area:aside;min-width:0}
+.contact-row__info{display:flex;flex-direction:column;gap:12px;min-width:0}
+.contact-row__info .contact__card,
+.contact-row--bf > .contact__card{margin-bottom:0}
+.contact-row__visual{
+  margin:0;min-width:0;
+  display:flex;flex-direction:column;
+}
+.contact-row__visual img{
+  width:100%;height:100%;min-height:280px;flex:1;
+  object-fit:cover;object-position:38% 42%;
+  border-radius:var(--r);display:block;
+}
+.contact-row__visual figcaption{
+  margin:8px 0 0;font-size:.78rem;color:var(--muted);
+}
+.contact-row--bf .agent-card{height:100%;position:static}
 .contact__card{
   display:flex;gap:12px;padding:16px;border:1px solid var(--line);
   border-radius:14px;background:var(--paper);margin-bottom:12px;
@@ -927,6 +984,7 @@ body.lb-open{overflow:hidden}
   .agent-card{
     position:sticky;top:90px;
   }
+  .contact-row--bf .agent-card{position:static}
 }
 .agent-host{
   display:flex;gap:12px;align-items:flex-start;
@@ -960,46 +1018,10 @@ body.lb-open{overflow:hidden}
 .form__lead{margin:0;color:var(--muted);font-size:.9rem;line-height:1.45}
 .quote-layout{
   display:grid;
-  grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);
-  grid-template-rows:auto auto;
-  column-gap:22px;
-  row-gap:8px;
+  grid-template-columns:1fr;
   margin-top:28px;
-  align-items:stretch;
 }
-.quote-layout .form{grid-column:1;grid-row:1;margin:0}
-.quote-visual{display:contents}
-.quote-visual img{
-  grid-column:2;
-  grid-row:1;
-  width:100%;
-  height:100%;
-  min-height:0;
-  align-self:stretch;
-  object-fit:cover;
-  object-position:38% 42%;
-  border-radius:var(--r);
-  display:block;
-}
-.quote-visual figcaption{
-  grid-column:2;
-  grid-row:2;
-  margin:0;
-  font-size:.78rem;
-  color:var(--muted);
-}
-@media (max-width:820px){
-  .quote-layout{
-    grid-template-columns:1fr;
-    grid-template-rows:auto auto auto;
-  }
-  .quote-layout .form,
-  .quote-visual img,
-  .quote-visual figcaption{grid-column:1}
-  .quote-layout .form{grid-row:1}
-  .quote-visual img{grid-row:2;height:240px}
-  .quote-visual figcaption{grid-row:3}
-}
+.quote-layout .form{margin:0}
 
 footer{background:var(--navy);color:#d9d3c4;padding:48px 0 24px}
 .foot{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:28px;margin-bottom:28px}
@@ -1206,10 +1228,8 @@ body.policy-open{overflow:hidden}
   .burger{display:block}
   .cat-grid{grid-template-columns:repeat(2,1fr)}
   .slide,.logi-grid,.cta-band,.foot{grid-template-columns:1fr}
-  .contact__in{
-    grid-template-columns:1fr;
-    grid-template-areas:"aside" "main";
-  }
+  .contact-row{grid-template-columns:1fr}
+  .contact-row__visual img{min-height:240px;height:240px;flex:none}
   .agent-card{position:static;top:auto}
   .cta-band{flex-direction:column;align-items:flex-start}
   .mode-bar{padding:8px 20px 22px}
@@ -1233,7 +1253,9 @@ body.policy-open{overflow:hidden}
   .range-photo img,.range-main{height:220px;padding:8px}
   .range-thumbs--3 img{height:58px}
   .steps{grid-template-columns:1fr}
-  .hero__stage{padding:48px 20px 20px}
+  .hero-hook{padding:28px 20px 0}
+  .hero-hook__sub{font-size:.98rem}
+  .hero__stage{padding:22px 20px 20px}
   .slides{min-height:auto}
   .slide{gap:24px}
   .float-stage{height:340px}
@@ -1637,6 +1659,10 @@ body.air31-open{overflow:hidden}
 
 <section class="hero" id="accueil" aria-roledescription="carrousel">
   <div class="hero-glow" aria-hidden="true"></div>
+  <div class="hero-hook">
+    <p class="hero-hook__title" data-i18n-html="hero_hook_t">Ne voyagez plus en Chine.<br><em>Faites venir la Chine à vous.</em></p>
+    <p class="hero-hook__sub" data-i18n="hero_hook_s">Économisez billets d’avion, hôtels et déplacements : nous sourçons, achetons et livrons vos marchandises directement jusqu’à Ouagadougou, dédouanement inclus.</p>
+  </div>
   <div class="hero__stage">
     <div class="slides" id="slides">
       <article class="slide is-on" data-slide="0">
@@ -2906,31 +2932,34 @@ body.air31-open{overflow:hidden}
       <div class="sec__hd sec__hd--c">
         <div class="eyebrow" data-i18n="fret_eye">Tarifs officiels de fret</div>
         <h2 data-i18n="fret_title">Axe Guangzhou ➔ Ouagadougou</h2>
+        <p class="fret-ddp" data-i18n="fret_ddp">Tarifs DDP (dédouanement et taxes inclus jusqu'au hub de Ouagadougou)</p>
         <p class="lead" data-i18n="fret_sub">Tarifs indicatifs Chine ➔ Burkina Faso. Cotation finale selon volume, nature de la marchandise et délai.</p>
       </div>
       <div class="fret-grid">
         <article class="fret-card fret-card--std">
-          <p class="fret-card__tag" data-i18n="fret_std_tag">Délai : 2 à 3 semaines</p>
+          <p class="fret-card__tag" data-i18n="fret_std_tag">Délai : 2 à 3 semaines (MCO ~2 sem. / LTA ~3 sem.)</p>
           <h3 data-i18n="fret_std_t">Fret Aérien Standard</h3>
           <ul data-i18n-html="fret_std_list">
-            <li>Marchandises ordinaires / Colis : <b>9 500 FCFA / kg</b> (MCO)</li>
-            <li>LTA : <b>12 000 FCFA / kg</b></li>
-            <li>Téléphone : <b>15 000 FCFA / pièce</b></li>
-            <li>PC / Ordinateur portable : <b>30 000 FCFA / pièce</b></li>
-          </ul>
-        </article>
-        <article class="fret-card fret-card--exp">
-          <p class="fret-card__tag" data-i18n="fret_exp_tag">Délai : moins de 5 jours</p>
-          <h3 data-i18n="fret_exp_t">Fret Aérien Express</h3>
-          <ul data-i18n-html="fret_exp_list">
-            <li><b>13 000 FCFA / kg</b></li>
+            <li>Produits sans batterie : <b>11 500 FCFA / kg</b></li>
+            <li>Ordinateurs : <b>12 000 FCFA / kg</b></li>
+            <li>Produits avec batterie, poudre, pommade, savon, bougies, thé, liquide et tout colis &gt; 45 kg : <b>12 500 FCFA / kg</b></li>
           </ul>
         </article>
         <article class="fret-card fret-card--sea">
-          <p class="fret-card__tag" data-i18n="fret_sea_tag">Délai : env. 45 jours</p>
+          <p class="fret-card__tag" data-i18n="fret_sea_tag">Délai : env. 2 à 3 mois</p>
           <h3 data-i18n="fret_sea_t">Fret Maritime Bateau</h3>
           <ul data-i18n-html="fret_sea_list">
-            <li>Expédition par carton usine / conteneur (CBM) sur cotation.</li>
+            <li>Marchandises générales : <b>220 500 FCFA / CBM</b></li>
+            <li>Carreaux : <b>250 500 FCFA / CBM</b></li>
+          </ul>
+        </article>
+        <article class="fret-card fret-card--rules">
+          <p class="fret-card__tag" data-i18n="fret_rules_tag">Avant l’envoi</p>
+          <h3 data-i18n="fret_rules_t">Conditions &amp; Restrictions d’envoi</h3>
+          <ul data-i18n-html="fret_rules_list">
+            <li>Produits interdits / restreints : pas de téléphone ni de miroir (nous contacter avant l’envoi de tout produit contenant une batterie).</li>
+            <li>Déclaration obligatoire avant livraison pour toute marchandise d’une valeur ≥ 500 000 FCFA.</li>
+            <li>Étiquetage obligatoire sur le carton : Derra Global Trading / Drissa Ilboudo, numéro de réception transit à Ouagadougou (+226 71 60 40 03) et nom de la marchandise écrit en chinois (emballage en bon état requis).</li>
           </ul>
         </article>
         <article class="fret-card fret-card--west">
@@ -2946,7 +2975,16 @@ body.air31-open{overflow:hidden}
       <div class="fret-cta">
         <a class="btn btn--gold" href="https://wa.me/41765761672?text=Bonjour%20Derra%20Global%20Trading%2C%20je%20souhaite%20une%20cotation%20logistique%20Axe%20Guangzhou%20Ouagadougou." target="_blank" rel="noopener noreferrer" data-i18n="fret_cta">Demander une cotation logistique sur WhatsApp</a>
       </div>
-      <p class="fret-local" data-i18n="fret_local">🛵 Livraison urbaine à Ouagadougou : Retrait gratuit à notre point relais (Toudoubwéogo / Polesgo). Pour une livraison par coursier à domicile ou en boutique, les frais sont fixés selon votre quartier et réglés directement à la réception avec Janvier.</p>
+      <article class="fret-transit">
+        <img src="assets/drissa-ilboudo.jpg" alt="Drissa Ilboudo, transit et réception des colis à Ouagadougou" width="1024" height="1024">
+        <div class="fret-transit__txt">
+          <b>Drissa Ilboudo</b>
+          <span data-i18n="transit_role">Transit &amp; Réception colis (Ouagadougou)</span>
+          <a href="tel:+22671604003">+226 71 60 40 03</a>
+        </div>
+        <a class="btn btn--bf btn--sm" href="https://wa.me/22671604003?text=Bonjour%20Drissa%2C%20je%20vous%20contacte%20via%20derraglobal.com%20pour%20le%20transit%20et%20la%20r%C3%A9ception%20de%20mon%20colis%20Chine%20%E2%86%92%20Ouagadougou.%20Pouvez-vous%20me%20confirmer%20la%20marche%20%C3%A0%20suivre%20%3F" target="_blank" rel="noopener noreferrer" data-i18n="transit_wa">WhatsApp</a>
+      </article>
+      <p class="fret-local" data-i18n="fret_local">📦 Réception &amp; suivi transit à Ouagadougou : Dès l’arrivée de votre colis depuis la Chine, notre responsable transit Drissa Ilboudo s’occupe de la réception, du dédouanement et vous prévient pour la remise. Pour toute livraison à domicile ou en boutique après dédouanement, les modalités et frais sont convenus directement avec lui.</p>
     </div>
   </div>
 </section>
@@ -3070,31 +3108,39 @@ body.air31-open{overflow:hidden}
       <h2 data-i18n="co_title">Parlons volumes, délais et retrait</h2>
       <p class="lead" data-i18n="co_sub">Deux pôles : Genève pour la coordination internationale et le fret ; Ouagadougou pour le stock local et les expéditions sous-régionales.</p>
     </div>
-    <div class="contact__in">
-      <div class="contact__main">
-        <div class="contact__card">
-          <div class="contact__ic">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.6a2 2 0 0 1-.5 2.1L8.1 9.5a16 16 0 0 0 6 6l1.1-1.1a2 2 0 0 1 2.1-.4c.8.3 1.7.5 2.6.6A2 2 0 0 1 22 16.9z"/></svg>
+    <div class="contact-poles">
+      <div class="contact-row contact-row--ch">
+        <div class="contact-row__info">
+          <div class="contact__card">
+            <div class="contact__ic">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.6a2 2 0 0 1-.5 2.1L8.1 9.5a16 16 0 0 0 6 6l1.1-1.1a2 2 0 0 1 2.1-.4c.8.3 1.7.5 2.6.6A2 2 0 0 1 22 16.9z"/></svg>
+            </div>
+            <div>
+              <h3 data-i18n="co_ch_t">🇨🇭 Pôle Coordination Internationale &amp; Logistique</h3>
+              <p class="contact__role" data-i18n="co_ch_city">Ville : Genève, Suisse</p>
+              <p data-i18n="co_ch_r">Rôle : Gestion des commandes usine directes Chine, sourcing grossistes, transit et fret multimodal vers l’Afrique de l’Ouest et Centrale.</p>
+              <p><a href="https://wa.me/41765761672?text=Bonjour%20Derra%20Global%20Trading%2C%20Coordination%20%26%20Logistique%20Internationale%20(Gen%C3%A8ve)%20%E2%80%94%20devis%20import%20usine%2C%20conteneurs%20et%20fret%20maritime%2Fa%C3%A9rien%20group%C3%A9." target="_blank" rel="noopener noreferrer">+41 76 576 16 72</a></p>
+              <div class="wa-pair">
+                <a class="btn btn--sm btn--ch" href="https://wa.me/41765761672?text=Bonjour%20Derra%20Global%20Trading%2C%20Coordination%20%26%20Logistique%20Internationale%20(Gen%C3%A8ve)%20%E2%80%94%20devis%20import%20usine%2C%20conteneurs%20et%20fret%20maritime%2Fa%C3%A9rien%20group%C3%A9." target="_blank" rel="noopener noreferrer" data-i18n="btn_wa_ge">WhatsApp Direction Genève</a>
+              </div>
+            </div>
           </div>
-          <div>
-            <h3 data-i18n="co_ch_t">🇨🇭 Pôle Coordination Internationale &amp; Logistique</h3>
-            <p class="contact__role" data-i18n="co_ch_city">Ville : Genève, Suisse</p>
-            <p data-i18n="co_ch_r">Rôle : Gestion des commandes usine directes Chine, sourcing grossistes, transit et fret multimodal vers l’Afrique de l’Ouest et Centrale.</p>
-            <p><a href="https://wa.me/41765761672?text=Bonjour%20Derra%20Global%20Trading%2C%20Coordination%20%26%20Logistique%20Internationale%20(Gen%C3%A8ve)%20%E2%80%94%20devis%20import%20usine%2C%20conteneurs%20et%20fret%20maritime%2Fa%C3%A9rien%20group%C3%A9." target="_blank" rel="noopener noreferrer">+41 76 576 16 72</a></p>
-            <div class="wa-pair">
-              <a class="btn btn--sm btn--ch" href="https://wa.me/41765761672?text=Bonjour%20Derra%20Global%20Trading%2C%20Coordination%20%26%20Logistique%20Internationale%20(Gen%C3%A8ve)%20%E2%80%94%20devis%20import%20usine%2C%20conteneurs%20et%20fret%20maritime%2Fa%C3%A9rien%20group%C3%A9." target="_blank" rel="noopener noreferrer" data-i18n="btn_wa_ge">WhatsApp Direction Genève</a>
+          <div class="contact__card">
+            <div class="contact__ic">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4z"/><path d="m4 7 8 6 8-6"/></svg>
+            </div>
+            <div>
+              <h3>E-mail</h3>
+              <p><a href="mailto:info@derraglobal.com">info@derraglobal.com</a></p>
             </div>
           </div>
         </div>
-        <div class="contact__card">
-          <div class="contact__ic">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4z"/><path d="m4 7 8 6 8-6"/></svg>
-          </div>
-          <div>
-            <h3>E-mail</h3>
-            <p><a href="mailto:info@derraglobal.com">info@derraglobal.com</a></p>
-          </div>
-        </div>
+        <figure class="contact-row__visual">
+          <img src="images/jet-deau-geneve.jpg" alt="Jet d’Eau de Genève" width="2496" height="1664">
+          <figcaption data-i18n="form_cap">Coordination Genève — Suisse</figcaption>
+        </figure>
+      </div>
+      <div class="contact-row contact-row--bf">
         <div class="contact__card">
           <div class="contact__ic">
             <img src="bf-flag.svg" alt="Burkina Faso" width="22" height="15">
@@ -3112,8 +3158,6 @@ body.air31-open{overflow:hidden}
             <a class="btn btn--maps" href="https://www.google.com/maps/search/?api=1&query=CSPS+De+Polesgo+Toudoubweogo+Ouagadougou" target="_blank" rel="noopener noreferrer" data-i18n="co_maps">Ouvrir l'itinéraire Google Maps</a>
           </div>
         </div>
-      </div>
-      <aside class="contact__aside">
         <article class="agent-card">
           <span class="agent-card__badge" data-i18n="jan_hub">🇧🇫 Pôle Distribution &amp; Stock Local (Ouagadougou)</span>
           <figure class="agent-card__photo">
@@ -3137,7 +3181,7 @@ body.air31-open{overflow:hidden}
             </div>
           </div>
         </article>
-      </aside>
+      </div>
     </div>
     <div class="quote-layout">
       <form class="form" id="quoteForm">
@@ -3155,10 +3199,6 @@ body.air31-open{overflow:hidden}
         <button class="btn btn--quote" type="submit" data-i18n="form_btn">Obtenir mon devis</button>
         <small data-i18n="form_note">Votre demande est transmise directement à la Direction (Genève) sur WhatsApp pour un devis personnalisé.</small>
       </form>
-      <figure class="quote-visual">
-        <img src="images/jet-deau-geneve.jpg" alt="Jet d’Eau de Genève" width="2496" height="1664">
-        <figcaption data-i18n="form_cap">Coordination Genève — Suisse</figcaption>
-      </figure>
     </div>
   </div>
 </section>
@@ -3403,6 +3443,8 @@ body.air31-open{overflow:hidden}
       h0_badge:'Top vente B2B / Cartons usine',
       h0_title:'Chargeurs Rapides,<br><em>Coques & Verres Trempés</em>',
       h0_sub:'Approvisionnement direct usine Shenzhen par cartons : blocs chargeurs GaN/PD, câbles renforcés, verres trempés 9D et coques antichoc pour revendeurs.',
+      hero_hook_t:'Ne voyagez plus en Chine.<br><em>Faites venir la Chine à vous.</em>',
+      hero_hook_s:'Économisez billets d’avion, hôtels et déplacements : nous sourçons, achetons et livrons vos marchandises directement jusqu’à Ouagadougou, dédouanement inclus.',
       h1_eye:'Tech & électronique',
       h1_title:'Volumes usine,<br><em>livrés à Ouagadougou.</em>',
       h1_sub:'Smartphones, audio, accessoires connectés et lots tech sélectionnés en usine. Acheminement cargo sécurisé, suivi d’expédition, dédouanement géré de bout en bout.',
@@ -3559,22 +3601,25 @@ body.air31-open{overflow:hidden}
       l_cap_t:'Suivi d’expédition', l_cap_d:'Chaque commande validée reçoit un suivi jusqu’au retrait à Ouagadougou.',
       fret_eye:'Tarifs officiels de fret',
       fret_title:'Axe Guangzhou ➔ Ouagadougou',
+      fret_ddp:'Tarifs DDP (dédouanement et taxes inclus jusqu\'au hub de Ouagadougou)',
       fret_sub:'Tarifs indicatifs Chine ➔ Burkina Faso. Cotation finale selon volume, nature de la marchandise et délai.',
-      fret_std_tag:'Délai : 2 à 3 semaines',
+      fret_std_tag:'Délai : 2 à 3 semaines (MCO ~2 sem. / LTA ~3 sem.)',
       fret_std_t:'Fret Aérien Standard',
-      fret_std_list:'<li>Marchandises ordinaires / Colis : <b>9 500 FCFA / kg</b> (MCO)</li><li>LTA : <b>12 000 FCFA / kg</b></li><li>Téléphone : <b>15 000 FCFA / pièce</b></li><li>PC / Ordinateur portable : <b>30 000 FCFA / pièce</b></li>',
-      fret_exp_tag:'Délai : moins de 5 jours',
-      fret_exp_t:'Fret Aérien Express',
-      fret_exp_list:'<li><b>13 000 FCFA / kg</b></li>',
-      fret_sea_tag:'Délai : env. 45 jours',
+      fret_std_list:'<li>Produits sans batterie : <b>11 500 FCFA / kg</b></li><li>Ordinateurs : <b>12 000 FCFA / kg</b></li><li>Produits avec batterie, poudre, pommade, savon, bougies, thé, liquide et tout colis &gt; 45 kg : <b>12 500 FCFA / kg</b></li>',
+      fret_rules_tag:'Avant l’envoi',
+      fret_rules_t:'Conditions &amp; Restrictions d’envoi',
+      fret_rules_list:'<li>Produits interdits / restreints : pas de téléphone ni de miroir (nous contacter avant l’envoi de tout produit contenant une batterie).</li><li>Déclaration obligatoire avant livraison pour toute marchandise d’une valeur ≥ 500 000 FCFA.</li><li>Étiquetage obligatoire sur le carton : Derra Global Trading / Drissa Ilboudo, numéro de réception transit à Ouagadougou (+226 71 60 40 03) et nom de la marchandise écrit en chinois (emballage en bon état requis).</li>',
+      fret_sea_tag:'Délai : env. 2 à 3 mois',
       fret_sea_t:'Fret Maritime Bateau',
-      fret_sea_list:'<li>Expédition par carton usine / conteneur (CBM) sur cotation.</li>',
+      fret_sea_list:'<li>Marchandises générales : <b>220 500 FCFA / CBM</b></li><li>Carreaux : <b>250 500 FCFA / CBM</b></li>',
+      transit_role:'Transit &amp; Réception colis (Ouagadougou)',
+      transit_wa:'WhatsApp',
       fret_west_tag:'Afrique de l’Ouest',
       fret_west_t:'Autres pays d\'Afrique de l\'Ouest',
       fret_west_list:'<li>Abidjan, Bamako, Lomé, Cotonou, Dakar, Niamey</li><li>Expéditions directes ou relais au départ de Ouagadougou sur simple demande.</li>',
       fret_cta:'Demander une cotation logistique sur WhatsApp',
       fret_note:'Dédouanement inclus à l\'arrivée au Hub de Ouagadougou.',
-      fret_local:'🛵 Livraison urbaine à Ouagadougou : Retrait gratuit à notre point relais (Toudoubwéogo / Polesgo). Pour une livraison par coursier à domicile ou en boutique, les frais sont fixés selon votre quartier et réglés directement à la réception avec Janvier.',
+      fret_local:'📦 Réception &amp; suivi transit à Ouagadougou : Dès l’arrivée de votre colis depuis la Chine, notre responsable transit Drissa Ilboudo s’occupe de la réception, du dédouanement et vous prévient pour la remise. Pour toute livraison à domicile ou en boutique après dédouanement, les modalités et frais sont convenus directement avec lui.',
       demo_home_t:'Démonstration &amp; Qualité en direct',
       demo_prod_t:'Test de résistance en atelier',
       how_eye:'Fonctionnement logistique', how_title:'Quatre étapes, de l’usine à Ouagadougou.',
@@ -3742,6 +3787,8 @@ body.air31-open{overflow:hidden}
       h0_badge:'Top B2B seller / Factory cartons',
       h0_title:'Fast Chargers,<br><em>Cases & Tempered Glass</em>',
       h0_sub:'Direct Shenzhen factory supply by carton: GaN/PD charger blocks, reinforced cables, 9D tempered glass and shockproof cases for resellers.',
+      hero_hook_t:'Stop traveling to China.<br><em>Bring China to you.</em>',
+      hero_hook_s:'Save on flights, hotels and travel: we source, buy and deliver your goods directly to Ouagadougou, customs clearance included.',
       h1_eye:'Tech & electronics',
       h1_title:'Factory volumes,<br><em>delivered in Ouagadougou.</em>',
       h1_sub:'Smartphones, audio, connected accessories and tech lots from the factory. Secure cargo routing, shipment tracking, end-to-end customs clearance.',
@@ -3898,22 +3945,25 @@ body.air31-open{overflow:hidden}
       l_cap_t:'Shipment tracking', l_cap_d:'Every confirmed order is tracked through to pickup in Ouagadougou.',
       fret_eye:'Official freight tariffs',
       fret_title:'Guangzhou ➔ Ouagadougou corridor',
+      fret_ddp:'DDP rates (customs clearance and taxes included up to the Ouagadougou hub)',
       fret_sub:'Indicative China ➔ Burkina Faso rates. Final quote depends on volume, goods type and timing.',
-      fret_std_tag:'Lead time: 2 to 3 weeks',
+      fret_std_tag:'Lead time: 2 to 3 weeks (MCO ~2 wk / AWB ~3 wk)',
       fret_std_t:'Standard air freight',
-      fret_std_list:'<li>Ordinary goods / parcels: <b>9,500 FCFA / kg</b> (MCO)</li><li>AWB: <b>12,000 FCFA / kg</b></li><li>Phone: <b>15,000 FCFA / unit</b></li><li>PC / laptop: <b>30,000 FCFA / unit</b></li>',
-      fret_exp_tag:'Lead time: under 5 days',
-      fret_exp_t:'Express air freight',
-      fret_exp_list:'<li><b>13,000 FCFA / kg</b></li>',
-      fret_sea_tag:'Lead time: about 45 days',
+      fret_std_list:'<li>Goods without battery: <b>11,500 FCFA / kg</b></li><li>Computers: <b>12,000 FCFA / kg</b></li><li>Goods with battery, powder, ointment, soap, candles, tea, liquid, and any parcel over 45 kg: <b>12,500 FCFA / kg</b></li>',
+      fret_rules_tag:'Before shipping',
+      fret_rules_t:'Shipping conditions &amp; restrictions',
+      fret_rules_list:'<li>Prohibited / restricted goods: no phones and no mirrors (contact us before sending any product that contains a battery).</li><li>Declaration required before delivery for any goods valued at 500,000 FCFA or more.</li><li>Carton labeling required: Derra Global Trading / Drissa Ilboudo, Ouagadougou transit reception number (+226 71 60 40 03), and the goods name written in Chinese (packaging must be in good condition).</li>',
+      fret_sea_tag:'Lead time: about 2 to 3 months',
       fret_sea_t:'Sea freight',
-      fret_sea_list:'<li>Factory carton / container (CBM) shipment on quotation.</li>',
+      fret_sea_list:'<li>General goods: <b>220,500 FCFA / CBM</b></li><li>Tiles: <b>250,500 FCFA / CBM</b></li>',
+      transit_role:'Transit &amp; parcel reception (Ouagadougou)',
+      transit_wa:'WhatsApp',
       fret_west_tag:'West Africa',
       fret_west_t:'Other West African countries',
       fret_west_list:'<li>Abidjan, Bamako, Lomé, Cotonou, Dakar, Niamey</li><li>Direct shipments or relay from Ouagadougou on request.</li>',
       fret_cta:'Request a logistics quote on WhatsApp',
       fret_note:'Customs clearance included on arrival at the Ouagadougou Hub.',
-      fret_local:'🛵 Urban delivery in Ouagadougou: Free pickup at our relay point (Toudoubwéogo / Polesgo). For courier delivery to your home or shop, fees are set according to your neighborhood and paid on receipt with Janvier.',
+      fret_local:'📦 Transit reception &amp; tracking in Ouagadougou: As soon as your parcel arrives from China, our transit manager Drissa Ilboudo handles reception and customs clearance, then notifies you for handover. For any home or shop delivery after customs, the arrangements and fees are agreed directly with him.',
       demo_home_t:'Live demonstration &amp; quality',
       demo_prod_t:'Durability test in the workshop',
       how_eye:'Logistics process', how_title:'Four steps, from factory to Ouagadougou.',
