@@ -221,7 +221,23 @@ nav.main .wa-pair{display:none}
 
 /* Carrousel */
 .hero{position:relative;overflow:hidden;background:var(--navy);color:#fff;min-height:min(88vh,780px)}
-.hero__stage{position:relative;max-width:var(--max);margin:0 auto;padding:72px 24px 28px;min-height:560px}
+.hero-hook{
+  position:relative;z-index:2;
+  max-width:920px;margin:0 auto;
+  padding:36px 24px 4px;
+  text-align:center;
+}
+.hero-hook__title{
+  margin:0;
+  font-family:var(--display);font-weight:700;letter-spacing:-.03em;line-height:1.12;
+  font-size:clamp(1.7rem,4.2vw,3.15rem);color:#fff;
+}
+.hero-hook__title em{font-style:normal;color:var(--gold-2)}
+.hero-hook__sub{
+  margin:14px auto 0;max-width:64ch;
+  color:rgba(255,255,255,.82);font-size:1.05rem;line-height:1.5;
+}
+.hero__stage{position:relative;max-width:var(--max);margin:0 auto;padding:28px 24px 28px;min-height:560px}
 .slides{position:relative;min-height:560px}
 .slide{
   position:absolute;inset:0;display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center;
@@ -1237,7 +1253,9 @@ body.policy-open{overflow:hidden}
   .range-photo img,.range-main{height:220px;padding:8px}
   .range-thumbs--3 img{height:58px}
   .steps{grid-template-columns:1fr}
-  .hero__stage{padding:48px 20px 20px}
+  .hero-hook{padding:28px 20px 0}
+  .hero-hook__sub{font-size:.98rem}
+  .hero__stage{padding:22px 20px 20px}
   .slides{min-height:auto}
   .slide{gap:24px}
   .float-stage{height:340px}
@@ -1641,6 +1659,10 @@ body.air31-open{overflow:hidden}
 
 <section class="hero" id="accueil" aria-roledescription="carrousel">
   <div class="hero-glow" aria-hidden="true"></div>
+  <div class="hero-hook">
+    <p class="hero-hook__title" data-i18n-html="hero_hook_t">Ne voyagez plus en Chine.<br><em>Faites venir la Chine à vous.</em></p>
+    <p class="hero-hook__sub" data-i18n="hero_hook_s">Économisez billets d’avion, hôtels et déplacements : nous sourçons, achetons et livrons vos marchandises directement jusqu’à Ouagadougou, dédouanement inclus.</p>
+  </div>
   <div class="hero__stage">
     <div class="slides" id="slides">
       <article class="slide is-on" data-slide="0">
@@ -3421,6 +3443,8 @@ body.air31-open{overflow:hidden}
       h0_badge:'Top vente B2B / Cartons usine',
       h0_title:'Chargeurs Rapides,<br><em>Coques & Verres Trempés</em>',
       h0_sub:'Approvisionnement direct usine Shenzhen par cartons : blocs chargeurs GaN/PD, câbles renforcés, verres trempés 9D et coques antichoc pour revendeurs.',
+      hero_hook_t:'Ne voyagez plus en Chine.<br><em>Faites venir la Chine à vous.</em>',
+      hero_hook_s:'Économisez billets d’avion, hôtels et déplacements : nous sourçons, achetons et livrons vos marchandises directement jusqu’à Ouagadougou, dédouanement inclus.',
       h1_eye:'Tech & électronique',
       h1_title:'Volumes usine,<br><em>livrés à Ouagadougou.</em>',
       h1_sub:'Smartphones, audio, accessoires connectés et lots tech sélectionnés en usine. Acheminement cargo sécurisé, suivi d’expédition, dédouanement géré de bout en bout.',
@@ -3763,6 +3787,8 @@ body.air31-open{overflow:hidden}
       h0_badge:'Top B2B seller / Factory cartons',
       h0_title:'Fast Chargers,<br><em>Cases & Tempered Glass</em>',
       h0_sub:'Direct Shenzhen factory supply by carton: GaN/PD charger blocks, reinforced cables, 9D tempered glass and shockproof cases for resellers.',
+      hero_hook_t:'Stop traveling to China.<br><em>Bring China to you.</em>',
+      hero_hook_s:'Save on flights, hotels and travel: we source, buy and deliver your goods directly to Ouagadougou, customs clearance included.',
       h1_eye:'Tech & electronics',
       h1_title:'Factory volumes,<br><em>delivered in Ouagadougou.</em>',
       h1_sub:'Smartphones, audio, connected accessories and tech lots from the factory. Secure cargo routing, shipment tracking, end-to-end customs clearance.',
